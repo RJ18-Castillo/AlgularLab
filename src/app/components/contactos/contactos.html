@@ -1,7 +1,4 @@
-<h1>Lista de Contactos</h1>
-
-<table border="1">
-
+<table border="1" width="100%">
   <thead>
     <tr>
       <th>ID</th>
@@ -11,13 +8,10 @@
   </thead>
 
   <tbody>
-    <tr *ngFor="let contacto of contactos">
-
-      <td>{{ contacto.id }}</td>
-      <td>{{ contacto.nombre }}</td>
-      <td>{{ contacto.numero }}</td>
-
+    <tr *ngFor="let c of contactos">
+      <td>{{ c.id }}</td>
+      <td>{{ c.nombre }}</td>
+      <td>{{ c.numero }}</td>
     </tr>
   </tbody>
-
 </table>

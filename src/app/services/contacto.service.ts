@@ -10,7 +10,7 @@ export class ContactoService {
 
   private apiUrl = 'http://localhost:5264/api/contacto';
 
-  constructor(private http: HttpClient) { }
+  constructor(private http: HttpClient) {}
 
   obtenerContactos(): Observable<Contacto[]> {
 
@@ -18,9 +18,6 @@ export class ContactoService {
       'x-api-key': '123456'
     });
 
-    return this.http.get<Contacto[]>(
-      this.apiUrl,
-      { headers }
-    );
+    return this.http.get<Contacto[]>(this.apiUrl, { headers });
   }
 }

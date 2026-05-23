@@ -14,18 +14,20 @@ export class ContactosComponent implements OnInit {
 
   contactos: Contacto[] = [];
 
-  constructor(
-    private contactoService: ContactoService
-  ) { }
+  constructor(private contactoService: ContactoService) {}
 
   ngOnInit(): void {
 
-    this.contactoService
-      .obtenerContactos()
-      .subscribe(data => {
-
-        this.contactos = data;
-
+    this.contactoService.obtenerContactos()
+      .subscribe({
+        next: (data) => {
+          console.log('DATA API:', data);
+          this.contactos = data;
+        },
+        error: (err) => {
+          console.error('ERROR API:', err);
+        }
       });
+
   }
 }
